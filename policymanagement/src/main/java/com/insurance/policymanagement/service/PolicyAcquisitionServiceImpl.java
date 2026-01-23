@@ -82,4 +82,10 @@ public class PolicyAcquisitionServiceImpl
     public List<Policy> getCustomerPolicies(String customerId) {
         return getMyPolicies(customerId);
     }
+
+    @Override
+    public List<User> getAllCustomers() {
+        return userRepository.findByRole(Role.CUSTOMER);
+    }
+
 }
