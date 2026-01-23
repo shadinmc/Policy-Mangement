@@ -19,7 +19,7 @@ public class Policy {
     private String policyNumber;
 
     @NotBlank
-    private String customerName;
+    private String insuranceName;
 
     @NotBlank
     private String policyType;

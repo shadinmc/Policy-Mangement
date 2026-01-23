@@ -65,7 +65,7 @@ public class PolicyServiceImpl implements PolicyService {
                         new ResourceNotFoundException("Policy not found"));
 
         existing.setPolicyNumber(policy.getPolicyNumber());
-        existing.setCustomerName(policy.getCustomerName());
+        existing.setInsuranceName(policy.getInsuranceName());
         existing.setPolicyType(policy.getPolicyType());
 
         log.info("Policy updated: {}", existing.getPolicyNumber());
