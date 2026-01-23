@@ -1,0 +1,75 @@
+.navbar {
+  height: 64px;
+  background: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 30px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.app-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: #278ae7;
+}
+
+.navbar-right {
+  position: relative;
+}
+
+.user-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.user-avatar {
+  width: 36px;
+  height: 36px;
+  background: #1adbd1;
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.username {
+  font-size: 18px;
+  color: #1e293b;
+  cursor: pointer;
+}
+
+.dropdown {
+  position: absolute;
+  right: 0;
+  top: 50px;
+  width: 180px;
+  background: white;
+  margin: auto;
+  border-radius: 10px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+  padding: 1px 0;
+}
+
+.dropdown-item {
+  padding: 7px 15px;
+  font-size: 14px;
+  cursor: pointer;
+  color: #334155;
+}
+
+.dropdown-item:hover {
+  background: #f1f5f9;
+}
+
+.logout {
+  color: #dc2626;
+  font-weight: 600;
+}

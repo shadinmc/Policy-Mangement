@@ -2,6 +2,7 @@ import { useState, useContext } from "react";
 import { useNavigate } from "react-router-dom";
 import { loginUser } from "../api/authApi";
 import { AuthContext } from "../context/AuthContext";
+import "../styles/Login.css";
 
 function Login() {
   const [username, setUsername] = useState("");
@@ -17,7 +18,6 @@ function Login() {
 
     try {
       const res = await loginUser({ username, password });
-
       login(res.data);
 
       if (res.data.role === "ADMIN") {
@@ -26,38 +26,44 @@ function Login() {
         navigate("/customer");
       }
     } catch (err) {
-      setError(
-        err.response?.data?.message || "Invalid username or password"
-      );
+      setError(err.response?.data?.message || "Invalid username or password");
     }
   };
 
   return (
-    <div>
-      <h2>Login</h2>
+    <div className="auth-container">
+      <div className="auth-card">
+        <h2 className="auth-title">Insurance Portal</h2>
 
-      {error && <p style={{ color: "red" }}>{error}</p>}
+        {error && <p className="error-msg">{error}</p>}
 
-      <form onSubmit={handleSubmit}>
-        <input
-          placeholder="Username"
-          value={username}
-          onChange={(e) => setUsername(e.target.value)}
-        />
+        <form className="auth-form" onSubmit={handleSubmit}>
+          <input
+            className="auth-input"
+            placeholder="Username"
+            value={username}
+            onChange={(e) => setUsername(e.target.value)}
+            required
+          />
 
-        <input
-          type="password"
-          placeholder="Password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-        />
+          <input
+            className="auth-input"
+            type="password"
+            placeholder="Password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            required
+          />
 
-        <button type="submit">Login</button>
-      </form>
+          <button className="btn-primary" type="submit">
+            Sign In
+          </button>
+        </form>
 
-      <p onClick={() => navigate("/register")}>
-        New user? Register
-      </p>
+        <p className="auth-switch" onClick={() => navigate("/register")}>
+          New user? <strong>Create an account</strong>
+        </p>
+      </div>
     </div>
   );
 }

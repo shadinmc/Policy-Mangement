@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import "../styles/PolicyForm.css";
 
 function PolicyForm({ onSubmit, selectedPolicy }) {
   const [policyNumber, setPolicyNumber] = useState("");
@@ -28,7 +29,7 @@ function PolicyForm({ onSubmit, selectedPolicy }) {
   };
 
   return (
-    <form onSubmit={handleSubmit}>
+    <form className="policy-form" onSubmit={handleSubmit}>
       <h3>
         {selectedPolicy ? "Edit Policy" : "Add Policy"}
       </h3>
@@ -55,7 +56,7 @@ function PolicyForm({ onSubmit, selectedPolicy }) {
       />
 
       <button type="submit">
-        {selectedPolicy ? "Update" : "Add"}
+        {selectedPolicy ? "Update Policy" : "Add Policy"}
       </button>
     </form>
   );

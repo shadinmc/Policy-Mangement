@@ -1,8 +1,14 @@
 import { useContext, useEffect, useState } from "react";
 import { AuthContext } from "../context/AuthContext";
 import { getAllPolicies } from "../api/policyApi";
-import { acquirePolicy, getMyPolicies } from "../api/acquisitionApi";
+import {
+  acquirePolicy,
+  getMyPolicies
+} from "../api/acquisitionApi";
 import PolicyCard from "../components/PolicyCard";
+import Navbar from "../components/NavBar";
+
+import "../styles/CustomerDashboard.css";
 
 function CustomerDashboard() {
   const { user } = useContext(AuthContext);
@@ -33,36 +39,61 @@ function CustomerDashboard() {
   };
 
   return (
-    <div>
-      <h2>Customer Dashboard</h2>
+    <>
+    <Navbar/>
+    <div className="customer-container">
+      <h2 className="page-title">
+        Customer Dashboard
+      </h2>
 
-      <h3>Available Policies</h3>
+      {/* =================== */}
+      {/* AVAILABLE POLICIES */}
+      {/* =================== */}
 
-      {policies.map((p) => (
-        <PolicyCard
-          key={p.id}
-          policy={p}
-          isAdmin={false} 
-          onAcquire={handleAcquire}
-          showAcquireButton={true}
-        />
-      ))}
+      <h3 className="section-title">
+        Available Policies
+      </h3>
 
-      <hr />
+      <div className="policy-grid">
+        {policies.map((p) => (
+          <PolicyCard
+            key={p.id}
+            policy={p}
+            isAdmin={false}
+            onAcquire={handleAcquire}
+            showAcquireButton
+          />
+        ))}
+      </div>
 
-      <h3>My Policies</h3>
+      <hr className="divider" />
 
-      {myPolicies.length === 0 && <p>No policies acquired yet.</p>}
+      {/* =================== */}
+      {/* MY POLICIES */}
+      {/* =================== */}
 
-      {myPolicies.map((p) => (
-        <PolicyCard
-          key={p.id}
-          policy={p}
-          isAdmin={false}
-          showAcquireButton={false}
-        />
-      ))}
+      <h3 className="section-title">
+        My Policies
+      </h3>
+
+      {myPolicies.length === 0 && (
+        <p className="empty-text">
+          No policies acquired yet.
+        </p>
+      )}
+
+      <div className="policy-grid">
+        {myPolicies.map((p) => (
+          <PolicyCard
+            key={p.id}
+            policy={p}
+            isAdmin={false}
+            showAcquireButton={false}
+          />
+        ))}
+      </div>
     </div>
+    </>
   );
 }
 

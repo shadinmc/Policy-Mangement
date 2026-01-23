@@ -1,3 +1,5 @@
+import "../styles/PolicyCard.css";
+
 function PolicyCard({
   policy,
   onDelete,
@@ -7,23 +9,39 @@ function PolicyCard({
   showAcquireButton = false
 }) {
   return (
-    <div style={{ border: "1px solid #ccc", padding: "12px", margin: "10px" }}>
+    <div className="policy-card">
       <p><b>Policy No:</b> {policy.policyNumber}</p>
       <p><b>Insurance:</b> {policy.insuranceName}</p>
       <p><b>Type:</b> {policy.policyType}</p>
 
-      {isAdmin && (
-        <>
-          <button onClick={() => onEdit(policy)}>Edit</button>
-          <button onClick={() => onDelete(policy.id)}>Delete</button>
-        </>
-      )}
+      <div className="card-actions">
+        {isAdmin && (
+          <>
+            <button
+              className="btn-edit"
+              onClick={() => onEdit(policy)}
+            >
+              Edit
+            </button>
 
-      {!isAdmin && showAcquireButton && (
-        <button onClick={() => onAcquire(policy.id)}>
-          Acquire Policy
-        </button>
-      )}
+            <button
+              className="btn-delete"
+              onClick={() => onDelete(policy.id)}
+            >
+              Delete
+            </button>
+          </>
+        )}
+
+        {!isAdmin && showAcquireButton && (
+          <button
+            className="btn-acquire"
+            onClick={() => onAcquire(policy.id)}
+          >
+            Acquire Policy
+          </button>
+        )}
+      </div>
     </div>
   );
 }

@@ -1,0 +1,20 @@
+.customer-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 30px;
+}
+
+.customer-table th,
+.customer-table td {
+  border: 1px solid #e5e7eb;
+  padding: 12px;
+  text-align: left;
+}
+
+.customer-table th {
+  background: #f8fafc;
+}
+
+.customer-table tr:hover {
+  background: #f1f5f9;
+}

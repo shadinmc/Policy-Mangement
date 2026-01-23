@@ -1,4 +1,7 @@
 import { useEffect, useState, useContext } from "react";
+import { useNavigate } from "react-router-dom";
+import Navbar from "../components/NavBar";
+
 import {
   getAllPolicies,
   createPolicy,
@@ -10,55 +13,33 @@ import PolicyForm from "../components/PolicyForm";
 import PolicyCard from "../components/PolicyCard";
 import { AuthContext } from "../context/AuthContext";
 
-/* ✅ NEW IMPORTS */
-import {
-  getAllCustomers,
-  getCustomerPolicies
-} from "../api/adminApi";
+import "../styles/AdminDashboard.css";
 
 function AdminDashboard() {
   const [policies, setPolicies] = useState([]);
   const [selectedPolicy, setSelectedPolicy] = useState(null);
 
-  /* ✅ NEW STATES */
-  const [customers, setCustomers] = useState([]);
-  const [customerPolicies, setCustomerPolicies] = useState({});
-
   const { user } = useContext(AuthContext);
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    fetchPolicies();
+  }, []);
 
   const fetchPolicies = async () => {
     const res = await getAllPolicies();
     setPolicies(res.data);
   };
 
-  /* ✅ NEW FUNCTION */
-  const fetchCustomers = async () => {
-    const res = await getAllCustomers();
-    setCustomers(res.data);
-  };
-
-  useEffect(() => {
-    fetchPolicies();
-    fetchCustomers(); // ✅ added
-  }, []);
-
   const handleSubmit = async (policy) => {
-    try {
-      if (selectedPolicy) {
-        await updatePolicy(
-          selectedPolicy.id,
-          user.userId,
-          policy
-        );
-      } else {
-        await createPolicy(user.userId, policy);
-      }
-
-      setSelectedPolicy(null);
-      fetchPolicies();
-    } catch (err) {
-      alert(err.response?.data?.message);
+    if (selectedPolicy) {
+      await updatePolicy(selectedPolicy.id, user.userId, policy);
+    } else {
+      await createPolicy(user.userId, policy);
     }
+
+    setSelectedPolicy(null);
+    fetchPolicies();
   };
 
   const handleDelete = async (id) => {
@@ -66,87 +47,51 @@ function AdminDashboard() {
     fetchPolicies();
   };
 
-  const getPolicyCount = (customerId) => {
-  return customerPolicies[customerId]?.length || 0;
-};
-
-
   return (
-    <div>
-      <h2>Admin Dashboard</h2>
+    <>
+    <Navbar />
+    <div className="admin-container">
+      <h2 className="page-title">Admin Dashboard</h2>
+
+      {/* ================= POLICY CRUD ================= */}
 
       <PolicyForm
         onSubmit={handleSubmit}
         selectedPolicy={selectedPolicy}
       />
 
-      <hr />
+      <div className="policy-grid">
+        {policies.map((p) => (
+          <PolicyCard
+            key={p.id}
+            policy={p}
+            isAdmin
+            onDelete={handleDelete}
+            onEdit={setSelectedPolicy}
+          />
+        ))}
+      </div>
 
-      {/* 🔹 EXISTING POLICY CRUD — UNTOUCHED */}
-      {policies.map((p) => (
-        <PolicyCard
-          key={p.id}
-          policy={p}
-          isAdmin={true}
-          onDelete={handleDelete}
-          onEdit={setSelectedPolicy}
-        />
-      ))}
+      {/* ================= CUSTOMER MANAGEMENT LINK ================= */}
 
-      {/* =============================== */}
-      {/* ✅ NEW SECTION — CUSTOMER MAPPING */}
-      {/* =============================== */}
+      <h3 className="section-title">
+        Customer Policy Management
+      </h3>
 
-      <hr />
-      <h3>Customer → Policy Mapping</h3>
+      <div className="admin-link-box">
+        <p>
+          View customers who have acquired insurance policies.
+        </p>
 
-      {customers.map((c) => (
-        <div
-          key={c.id}
-          style={{
-            border: "1px solid #aaa",
-            padding: "10px",
-            margin: "10px"
-          }}
+        <button
+          className="btn-view"
+          onClick={() => navigate("/admin/customers")}
         >
-          <strong>User:</strong> {c.username}
-
-<span
-  style={{
-    marginLeft: "10px",
-    background: "#e0f2fe",
-    color: "#0369a1",
-    padding: "2px 8px",
-    borderRadius: "12px",
-    fontSize: "12px"
-  }}
->
-  {getPolicyCount(c.id)} policies
-</span>
-
-
-          <br />
-
-          <button
-            onClick={async () => {
-              const res = await getCustomerPolicies(c.id);
-              setCustomerPolicies({
-                ...customerPolicies,
-                [c.id]: res.data
-              });
-            }}
-          >
-            View Policies
-          </button>
-
-          {customerPolicies[c.id]?.map((p) => (
-            <p key={p.id}>
-              • {p.policyNumber} — {p.insuranceName}
-            </p>
-          ))}
-        </div>
-      ))}
+          View Acquired Customers
+        </button>
+      </div>
     </div>
+    </>
   );
 }
 

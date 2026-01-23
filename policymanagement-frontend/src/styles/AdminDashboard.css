@@ -1,0 +1,87 @@
+.admin-container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 30px;
+}
+
+.page-title {
+  font-size: 26px;
+  margin-bottom: 20px;
+  color: #1e293b;
+}
+
+.section-title {
+  margin-top: 50px;
+  margin-bottom: 20px;
+  font-size: 20px;
+  color: #334155;
+}
+
+/* ================= POLICY GRID ================= */
+
+.policy-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+/* ================= CUSTOMER ACCORDION ================= */
+
+.customer-accordion {
+  margin-top: 10px;
+}
+
+.customer-panel {
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  margin-bottom: 15px;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.customer-row {
+  padding: 15px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  background: #f8fafc;
+}
+
+.customer-row:hover {
+  background: #f1f5f9;
+}
+
+.customer-name {
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.right-info {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.policy-count {
+  background: #e0f2fe;
+  color: #0369a1;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 13px;
+}
+
+.expand-icon {
+  font-size: 14px;
+  color: #64748b;
+}
+
+.customer-policies {
+  padding: 20px;
+  background: #ffffff;
+}
+
+.empty-text {
+  color: #64748b;
+  font-style: italic;
+}

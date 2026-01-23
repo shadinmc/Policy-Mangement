@@ -3,6 +3,7 @@ import Login from "./pages/Login";
 import Register from "./pages/Register";
 import AdminDashboard from "./pages/AdminDashboard";
 import CustomerDashboard from "./pages/CustomerDashboard";
+import AdminCustomerPolicies from "./pages/AdminCustomerPolicies";
 
 function App() {
   return (
@@ -11,6 +12,7 @@ function App() {
       <Route path="/register" element={<Register />} />
       <Route path="/admin" element={<AdminDashboard />} />
       <Route path="/customer" element={<CustomerDashboard />} />
+      <Route path="/admin/customers" element={<AdminCustomerPolicies />} />
     </Routes>
   );
 }
