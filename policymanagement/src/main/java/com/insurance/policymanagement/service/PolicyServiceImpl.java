@@ -67,6 +67,8 @@ public class PolicyServiceImpl implements PolicyService {
         existing.setPolicyNumber(policy.getPolicyNumber());
         existing.setInsuranceName(policy.getInsuranceName());
         existing.setPolicyType(policy.getPolicyType());
+        existing.setPrice(policy.getPrice());
+        existing.setDetails(policy.getDetails());
 
         log.info("Policy updated: {}", existing.getPolicyNumber());
 

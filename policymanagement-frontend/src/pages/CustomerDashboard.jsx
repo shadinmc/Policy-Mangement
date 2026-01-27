@@ -46,10 +46,6 @@ function CustomerDashboard() {
         Customer Dashboard
       </h2>
 
-      {/* =================== */}
-      {/* AVAILABLE POLICIES */}
-      {/* =================== */}
-
       <h3 className="section-title">
         Available Policies
       </h3>
@@ -67,10 +63,6 @@ function CustomerDashboard() {
       </div>
 
       <hr className="divider" />
-
-      {/* =================== */}
-      {/* MY POLICIES */}
-      {/* =================== */}
 
       <h3 className="section-title">
         My Policies

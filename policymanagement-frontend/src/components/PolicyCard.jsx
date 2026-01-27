@@ -1,3 +1,5 @@
+import { useState } from "react";
+import PolicyDetailsModal from "./PolicyDetailsModal";
 import "../styles/PolicyCard.css";
 
 function PolicyCard({
@@ -8,41 +10,65 @@ function PolicyCard({
   isAdmin,
   showAcquireButton = false
 }) {
+  const [showDetails, setShowDetails] = useState(false);
+
   return (
-    <div className="policy-card">
-      <p><b>Policy No:</b> {policy.policyNumber}</p>
-      <p><b>Insurance:</b> {policy.insuranceName}</p>
-      <p><b>Type:</b> {policy.policyType}</p>
+    <>
+      <div className="policy-card">
+        <div className="policy-header">
+          <h4>{policy.insuranceName}</h4>
+          <span className="price">₹{policy.price}</span>
+        </div>
 
-      <div className="card-actions">
-        {isAdmin && (
-          <>
+        <p><b>Policy No:</b> {policy.policyNumber}</p>
+        <p><b>Type:</b> {policy.policyType}</p>
+
+        <div className="card-actions">
+          {!isAdmin && (
             <button
-              className="btn-edit"
-              onClick={() => onEdit(policy)}
+              className="btn-details"
+              onClick={() => setShowDetails(true)}
             >
-              Edit
+              View Details
             </button>
+          )}
 
+          {!isAdmin && showAcquireButton && (
             <button
-              className="btn-delete"
-              onClick={() => onDelete(policy.id)}
+              className="btn-acquire"
+              onClick={() => onAcquire(policy.id)}
             >
-              Delete
+              Acquire
             </button>
-          </>
-        )}
+          )}
 
-        {!isAdmin && showAcquireButton && (
-          <button
-            className="btn-acquire"
-            onClick={() => onAcquire(policy.id)}
-          >
-            Acquire Policy
-          </button>
-        )}
+          {isAdmin && (
+            <>
+              <button
+                className="btn-edit"
+                onClick={() => onEdit(policy)}
+              >
+                Edit
+              </button>
+
+              <button
+                className="btn-delete"
+                onClick={() => onDelete(policy.id)}
+              >
+                Delete
+              </button>
+            </>
+          )}
+        </div>
       </div>
-    </div>
+
+      {showDetails && (
+        <PolicyDetailsModal
+          policy={policy}
+          onClose={() => setShowDetails(false)}
+        />
+      )}
+    </>
   );
 }
 

@@ -37,4 +37,44 @@
   border: none;
   padding: 6px 12px;
   border-radius: 6px;
+  cursor: pointer;
+}
+
+.btn-details{
+  background: #72d1d8;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.btn-details:hover {
+  text-decoration: underline;
+}
+
+.policy-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.price {
+  background: #ecfeff;
+  color: #0369a1;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-weight: 600;
+}
+
+.policy-details {
+  margin-top: 15px;
+  padding-top: 12px;
+  border-top: 1px dashed #cbd5e1;
+}
+
+.details-text {
+  margin-top: 8px;
+  color: #475569;
+  font-size: 14px;
 }

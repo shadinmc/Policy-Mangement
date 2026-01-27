@@ -41,7 +41,6 @@ function AdminCustomerPolicies() {
         Acquired Customers
       </h2>
 
-      {/* CUSTOMER TABLE */}
       <table className="customer-table">
         <thead>
           <tr>
@@ -71,7 +70,6 @@ function AdminCustomerPolicies() {
         </tbody>
       </table>
 
-      {/* POLICY PANEL */}
       {selectedCustomer && (
         <>
           <h3 className="section-title">

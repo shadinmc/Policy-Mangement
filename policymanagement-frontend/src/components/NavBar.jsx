@@ -15,7 +15,6 @@ function Navbar() {
 
   return (
     <nav className="navbar">
-      {/* LEFT */}
       <div className="navbar-left">
         <span
           className="app-title"
@@ -27,7 +26,6 @@ function Navbar() {
         </span>
       </div>
 
-      {/* RIGHT */}
       <div className="navbar-right">
         <div
           className="user-box"

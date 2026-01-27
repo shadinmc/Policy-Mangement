@@ -23,4 +23,9 @@ public class Policy {
 
     @NotBlank
     private String policyType;
+
+    @NotBlank
+    private String price;
+
+    private String details;
 }

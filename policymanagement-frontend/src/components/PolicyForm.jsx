@@ -5,12 +5,16 @@ function PolicyForm({ onSubmit, selectedPolicy }) {
   const [policyNumber, setPolicyNumber] = useState("");
   const [insuranceName, setInsuranceName] = useState("");
   const [policyType, setPolicyType] = useState("");
+  const [price, setPrice] = useState("");
+  const [details, setDetails] = useState("");
 
   useEffect(() => {
     if (selectedPolicy) {
       setPolicyNumber(selectedPolicy.policyNumber);
       setInsuranceName(selectedPolicy.insuranceName);
       setPolicyType(selectedPolicy.policyType);
+      setPrice(selectedPolicy.price);
+      setDetails(selectedPolicy.details);
     }
   }, [selectedPolicy]);
 
@@ -20,19 +24,21 @@ function PolicyForm({ onSubmit, selectedPolicy }) {
     onSubmit({
       policyNumber,
       insuranceName,
-      policyType
+      policyType,
+      price,
+      details
     });
 
     setPolicyNumber("");
     setInsuranceName("");
     setPolicyType("");
+    setPrice("");
+    setDetails("");
   };
 
   return (
     <form className="policy-form" onSubmit={handleSubmit}>
-      <h3>
-        {selectedPolicy ? "Edit Policy" : "Add Policy"}
-      </h3>
+      <h3>{selectedPolicy ? "Edit Policy" : "Add Policy"}</h3>
 
       <input
         placeholder="Policy Number"
@@ -52,6 +58,23 @@ function PolicyForm({ onSubmit, selectedPolicy }) {
         placeholder="Policy Type"
         value={policyType}
         onChange={(e) => setPolicyType(e.target.value)}
+        required
+      />
+
+      <input
+        type="number"
+        placeholder="Price Details"
+        value={price}
+        onChange={(e) => setPrice(e.target.value)}
+        required
+      />
+
+      <textarea
+        style={{ width: "103%" }}
+        placeholder="Policy Details"
+        value={details}
+        onChange={(e) => setDetails(e.target.value)}
+        rows="4"
         required
       />
 
